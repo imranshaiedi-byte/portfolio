@@ -1,0 +1,39 @@
+---
+import "../styles/global.css";
+import { profile } from "../data/profile";
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 — {profile.name}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="flex min-h-screen items-center justify-center bg-[#09090B] px-6 text-[#FAFAFA] antialiased" style="font-family: 'Inter', system-ui, sans-serif;">
+    <main class="max-w-md space-y-4">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#7DD3FC]">404 · Route not found</p>
+      <h1 class="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
+        This page isn't on the map.
+      </h1>
+      <p class="text-sm leading-relaxed text-[#A1A1AA]">
+        The route you requested doesn't exist. Head back to the main portfolio overview.
+      </p>
+      <div class="pt-2">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition-opacity hover:opacity-90"
+        >
+          ← Back to overview
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

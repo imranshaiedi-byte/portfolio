@@ -1,0 +1,1183 @@
+﻿---
+import "../styles/global.css";
+import { profile } from "../data/profile";
+import { caseStudies } from "../data/caseStudies";
+import { experience } from "../data/experience";
+import { skillCategories } from "../data/skills";
+import { openSourceContributions, openSourceSummary } from "../data/openSource";
+import ArchitectureDiagram from "../components/diagrams/ArchitectureDiagram.astro";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Copy,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  Moon,
+  Sun,
+  Trophy,
+} from "lucide-astro";
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? profile.siteUrl).href;
+const year = new Date().getFullYear();
+
+const navItems = [
+  { num: "01", label: "Overview", href: "#overview", id: "overview" },
+  { num: "02", label: "Architecture", href: "#architecture", id: "architecture" },
+  { num: "03", label: "Experience", href: "#experience", id: "experience" },
+  { num: "04", label: "Technical Stack", href: "#stack", id: "stack" },
+  { num: "05", label: "Open Source", href: "#open-source", id: "open-source" },
+  { num: "06", label: "Credentials", href: "#credentials", id: "credentials" },
+  { num: "07", label: "Contact", href: "#contact", id: "contact" },
+];
+
+const tabLabels: Record<string, string> = {
+  "averis-lakehouse": "Averis Lakehouse",
+  "goto-cloud-migration": "GoTo Migration",
+  "hexagon-bigquery-modernization": "Hexagon & 2X",
+  "foodpanda-analytics-ml": "Foodpanda ML",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: profile.siteUrl,
+  jobTitle: profile.role,
+  description: profile.description,
+  email: `mailto:${profile.email}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: profile.addressLocality,
+    addressCountry: profile.addressCountry,
+  },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "RMIT University" },
+  sameAs: [profile.linkedin, profile.github],
+};
+---
+
+<!doctype html>
+<html lang="en" data-design="v5" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Theme init BEFORE first paint: dark (carbon) by default; only an
+         explicit localStorage choice of "light" opts out. Key: theme. -->
+    <script is:inline>
+      try {
+        if (window.localStorage.getItem("theme") === "light") {
+          document.documentElement.classList.remove("dark");
+        } else {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (_) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+
+    <title>{profile.title}</title>
+    <meta name="description" content={profile.description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content={profile.name} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.svg" />
+    <meta name="theme-color" content="#09090B" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={profile.title} />
+    <meta property="og:description" content={profile.description} />
+    <meta property="og:image" content={`${profile.siteUrl}/og-image.png`} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content="en_MY" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={profile.title} />
+    <meta name="twitter:description" content={profile.description} />
+    <meta name="twitter:image" content={`${profile.siteUrl}/og-image.png`} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <style is:global>
+      /* ============ V5 Carbon Dossier — token scope (this page only) ============ */
+      html[data-design="v5"] {
+        --bg: #FFFFFF;
+        --surface: #FAFAFA;
+        --surface-2: #F4F4F5;
+        --border: rgba(9, 9, 11, 0.09);
+        --border-strong: rgba(9, 9, 11, 0.18);
+        --text: #09090B;
+        --text-muted: #52525B;
+        --text-subtle: #71717A;
+        --accent: #18181B;
+        --accent-cyan: #0284C7;
+        --accent-gold: #0284C7;
+        --accent-emerald: #059669;
+        --accent-bronze: #52525B;
+        --accent-silver: #71717A;
+        --font-sans: "Inter", ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        color-scheme: light;
+      }
+
+      html[data-design="v5"].dark {
+        --bg: #09090B;
+        --surface: #111113;
+        --surface-2: #18181B;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --text: #FAFAFA;
+        --text-muted: #A1A1AA;
+        --text-subtle: #71717A;
+        --accent: #E4E4E7;
+        --accent-cyan: #7DD3FC;
+        --accent-gold: #7DD3FC;
+        --accent-emerald: #34D399;
+        --accent-bronze: #A1A1AA;
+        --accent-silver: #E4E4E7;
+        color-scheme: dark;
+      }
+
+      html[data-design="v5"] body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: "Inter", ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        letter-spacing: -0.011em;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        html[data-design="v5"] {
+          scroll-behavior: smooth;
+        }
+      }
+
+      html[data-design="v5"] ::selection {
+        background: color-mix(in srgb, var(--accent-cyan) 30%, transparent);
+        color: var(--text);
+      }
+
+      html[data-design="v5"] [hidden] {
+        display: none !important;
+      }
+
+      html[data-design="v5"] summary {
+        list-style: none;
+      }
+      html[data-design="v5"] summary::-webkit-details-marker {
+        display: none;
+      }
+
+      /* Neutral specular horizon sheen — white only, dark mode; zero colour mud */
+      html[data-design="v5"].dark .v5-horizon {
+        background: radial-gradient(ellipse 65% 35% at 50% 0%, rgba(255, 255, 255, 0.045), transparent);
+      }
+
+      /* Razor-thin specular top edge on matte frames */
+      html[data-design="v5"] .v5-frame {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 2px rgba(9, 9, 11, 0.04);
+      }
+      html[data-design="v5"].dark .v5-frame {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+      }
+
+      /* Rail navigation — crisp monochrome active row, 2px ice-cyan left bar */
+      html[data-design="v5"] .rail-link {
+        color: var(--text-muted);
+      }
+      html[data-design="v5"] .rail-link:hover {
+        color: var(--text);
+        background: var(--surface-2);
+      }
+      html[data-design="v5"] .rail-link .rail-bar {
+        width: 2px;
+        height: 14px;
+        border-radius: 2px;
+        background: transparent;
+        transition: background-color 0.2s ease;
+      }
+      html[data-design="v5"] .rail-link.is-active {
+        color: var(--text);
+        background: var(--surface-2);
+      }
+      html[data-design="v5"] .rail-link.is-active .rail-num {
+        color: var(--accent-cyan);
+      }
+      html[data-design="v5"] .rail-link.is-active .rail-bar {
+        background: var(--accent-cyan);
+      }
+
+      /* Segmented case-study tabs — pure CSS active state, no stuck classes */
+      html[data-design="v5"] [data-study-tab][aria-selected="true"] {
+        background: var(--text);
+        color: var(--bg);
+      }
+
+      /* Copy-email emerald feedback */
+      html[data-design="v5"] .is-copied {
+        color: var(--accent-emerald) !important;
+        font-weight: 600;
+      }
+
+      /* Crisp monochrome focus rings */
+      html[data-design="v5"] :focus-visible {
+        outline: 2px solid var(--accent-cyan);
+        outline-offset: 2px;
+      }
+      html[data-design="v5"] [role="tabpanel"]:focus-visible {
+        outline: none;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen antialiased">
+    <a
+      href="#overview"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-[var(--text)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--bg)]"
+    >
+      Skip to content
+    </a>
+
+    <!-- ============ Mobile top bar ============ -->
+    <header
+      class="sticky top-0 z-50 flex h-13 items-center border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl lg:hidden"
+    >
+      <div class="mx-auto flex w-full max-w-[1340px] items-center justify-between gap-3 px-5 sm:px-8">
+        <a href="#overview" class="flex min-w-0 items-baseline gap-2.5" aria-label={`${profile.name} — back to top`}>
+          <span class="truncate text-sm font-semibold tracking-[-0.02em] text-[var(--text)]">
+            imran<span class="text-[var(--text-subtle)]">.syafi</span>
+          </span>
+          <span class="hidden font-mono text-[11px] text-[var(--text-subtle)] min-[420px]:inline">KL · UTC+8</span>
+        </a>
+        <div class="flex shrink-0 items-center gap-2.5">
+          <button
+            type="button"
+            data-theme-toggle
+            aria-label="Switch to light theme"
+            aria-pressed="true"
+            class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+          >
+            <Sun size={15} class="hidden dark:block" aria-hidden="true" />
+            <Moon size={15} class="block dark:hidden" aria-hidden="true" />
+          </button>
+          <a
+            href={profile.resumeUrl}
+            download="Imran_Syafi_Resume.pdf"
+            class="inline-flex items-center gap-1.5 rounded-full bg-[var(--text)] px-3.5 py-1.5 text-xs font-semibold text-[var(--bg)] transition-opacity hover:opacity-85"
+          >
+            <Download size={13} aria-hidden="true" />
+            Resume PDF
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="relative">
+      <div class="v5-horizon pointer-events-none absolute inset-x-0 top-0 h-[320px]" aria-hidden="true"></div>
+
+      <div
+        class="relative mx-auto w-full max-w-[1340px] px-5 sm:px-8 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10"
+      >
+        <!-- ============ LEFT STICKY CARBON RAIL ============ -->
+        <aside
+          class="border-b border-[var(--border)] py-6 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-start lg:gap-6 lg:self-start lg:overflow-y-auto lg:border-b-0 lg:border-r lg:border-[var(--border)] lg:py-8 lg:pr-7"
+          aria-label="Profile dossier rail"
+        >
+          <div>
+            <p class="flex items-center gap-2 font-mono text-[11px] text-[var(--text-muted)]">
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-emerald)]" aria-hidden="true"></span>
+              KL, MY · UTC+8
+            </p>
+            <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+              imran.syafi
+            </p>
+            <p class="mt-1 text-2xl font-semibold leading-tight tracking-[-0.035em] text-[var(--text)]">
+              {profile.name}
+            </p>
+            <p class="mt-1 text-sm font-medium text-[var(--text-muted)]">{profile.role}</p>
+            <p class="mt-2.5 text-xs leading-relaxed text-[var(--text-subtle)]">
+              8+ years building governed Databricks, AWS &amp; SAP lakehouses; technical owner of a 10-engineer
+              finance data platform at Averis.
+            </p>
+
+            <!-- Desktop section nav (deterministic scroll-spy) -->
+            <nav aria-label="Dossier sections" class="mt-5 hidden flex-col gap-0.5 lg:flex">
+              {
+                navItems.map((item) => (
+                  <a
+                    href={item.href}
+                    data-nav-link={item.id}
+                    class="rail-link group flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors"
+                  >
+                    <span aria-hidden="true" class="rail-bar shrink-0" />
+                    <span class="rail-num font-mono text-[11px] text-[var(--text-subtle)] transition-colors">{item.num}</span>
+                    <span>{item.label}</span>
+                  </a>
+                ))
+              }
+            </nav>
+          </div>
+
+          <div class="mt-6 space-y-2.5 border-t border-[var(--border)] pt-5 lg:mt-0">
+            <div class="flex items-center gap-2">
+              <a
+                href={profile.resumeUrl}
+                download="Imran_Syafi_Resume.pdf"
+                class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--text)] px-4 py-2 text-xs font-semibold text-[var(--bg)] transition-opacity hover:opacity-85"
+              >
+                <Download size={13} aria-hidden="true" />
+                <span class="whitespace-nowrap">Download Resume</span>
+              </a>
+              <button
+                type="button"
+                data-theme-toggle
+                aria-label="Switch to light theme"
+                aria-pressed="true"
+                class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+              >
+                <Sun size={15} class="hidden dark:block" aria-hidden="true" />
+                <Moon size={15} class="block dark:hidden" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+              >
+                <Linkedin size={12} aria-hidden="true" />
+                LinkedIn
+                <ArrowUpRight size={11} class="text-[var(--text-subtle)]" aria-hidden="true" />
+              </a>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+              >
+                <Github size={12} aria-hidden="true" />
+                GitHub
+                <ArrowUpRight size={11} class="text-[var(--text-subtle)]" aria-hidden="true" />
+              </a>
+            </div>
+
+            <button
+              type="button"
+              data-copy-email
+              data-email={profile.email}
+              class="flex w-full min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 font-mono text-[11px] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+            >
+              <Copy size={12} aria-hidden="true" class="shrink-0 text-[var(--text-subtle)]" />
+              <span data-copy-label class="truncate">{profile.email}</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- ============ RIGHT CONDENSED READING COLUMN ============ -->
+        <main class="min-w-0 space-y-10 py-6 lg:py-8">
+          <!-- 01 OVERVIEW -->
+          <section id="overview" class="scroll-mt-20 lg:scroll-mt-10" aria-labelledby="overview-heading">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[var(--text-subtle)]">01</span>
+              <span class="h-px flex-1 bg-[var(--border)]" aria-hidden="true"></span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)]">Overview</span>
+            </div>
+
+            <h1
+              id="overview-heading"
+              class="mt-5 text-[2rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--text)] sm:text-4xl"
+            >
+              Enterprise data platforms,<br />
+              <span class="text-[var(--text-muted)]">engineered for zero variance.</span>
+            </h1>
+
+            <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[var(--text-muted)]">
+              Senior Data Engineer with 8+ years architecting governed Databricks lakehouses and CI/CD platforms for
+              finance at Averis — leading a 10-engineer team, gating 1,000+ PRs, and cutting month-end close by 72%
+              with zero output variance. Previously shipped a zero-downtime AWS migration for GoTo, Hexagon&rsquo;s
+              first centralised warehouse, and BigQuery analytics that lifted Foodpanda revenue 15%.
+            </p>
+
+            <p class="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[var(--text-subtle)]">
+              <span class="inline-flex items-center gap-2 text-[var(--text-muted)]">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--accent-emerald)]" aria-hidden="true"></span>
+                Available
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{profile.availability}</span>
+            </p>
+
+            <div
+              class="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-3 lg:grid-cols-6"
+            >
+              {
+                profile.impactMetrics.map((metric) => (
+                  <div class="bg-[var(--surface)] p-3.5" title={metric.detail}>
+                    <p class="text-lg font-semibold tracking-[-0.02em] text-[var(--text)]">{metric.value}</p>
+                    <p class="mt-1.5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-[var(--text-subtle)]">
+                      {metric.label}
+                    </p>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- 02 ARCHITECTURE -->
+          <section id="architecture" class="scroll-mt-20 lg:scroll-mt-10" aria-labelledby="architecture-heading">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[var(--text-subtle)]">02</span>
+              <span class="h-px flex-1 bg-[var(--border)]" aria-hidden="true"></span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)]">Architecture</span>
+            </div>
+
+            <h2
+              id="architecture-heading"
+              class="mt-5 text-2xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-3xl"
+            >
+              Selected system architectures.
+            </h2>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
+              Four production systems — the constraint, the architecture, the trade-offs, and the verified outcome.
+            </p>
+
+            <!-- Segmented pill switcher -->
+            <div class="mt-4">
+              <div
+                role="tablist"
+                aria-label="Architecture case studies"
+                class="inline-flex max-w-full flex-wrap gap-1 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-1 sm:rounded-full"
+              >
+                {
+                  caseStudies.map((study, i) => (
+                    <button
+                      type="button"
+                      role="tab"
+                      id={`v5-tab-${study.slug}`}
+                      data-study-tab={study.slug}
+                      aria-selected={i === 0 ? "true" : "false"}
+                      aria-controls={`v5-panel-${study.slug}`}
+                      tabindex={i === 0 ? 0 : -1}
+                      class="cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text)] sm:px-4"
+                    >
+                      {tabLabels[study.slug] ?? study.company}
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <!-- Panels — single matte carbon frame -->
+            <div class="mt-4">
+              {
+                caseStudies.map((study, i) => (
+                  <article
+                    role="tabpanel"
+                    id={`v5-panel-${study.slug}`}
+                    data-study-panel={study.slug}
+                    aria-labelledby={`v5-tab-${study.slug}`}
+                    tabindex={0}
+                    hidden={i !== 0}
+                    class="v5-frame overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]"
+                  >
+                    <div class="p-4 sm:p-5">
+                      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+                        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent-cyan)]">
+                          {study.eyebrow}
+                        </p>
+                        <p class="font-mono text-xs text-[var(--text-subtle)]">
+                          {study.company} · {study.period}
+                        </p>
+                      </div>
+                      <h3 class="mt-2 max-w-3xl text-xl font-semibold leading-tight tracking-[-0.03em] text-[var(--text)] sm:text-2xl">
+                        {study.title}
+                      </h3>
+                      <p class="mt-1.5 max-w-3xl text-sm leading-relaxed text-[var(--text-muted)]">{study.subtitle}</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-px border-t border-[var(--border)] bg-[var(--border)] lg:grid-cols-4">
+                      {study.metrics.map((metric) => (
+                        <div class="bg-[var(--surface)] p-3.5">
+                          <p class="text-base font-semibold tracking-[-0.02em] text-[var(--text)]">{metric.value}</p>
+                          <p class="mt-0.5 text-xs leading-snug text-[var(--text-subtle)]">{metric.label}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div class="overflow-x-auto border-t border-[var(--border)] p-2.5 sm:p-3">
+                      <p class="px-1.5 pb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+                        System architecture — {study.diagramId}
+                      </p>
+                      <div class="min-w-[620px]">
+                        <ArchitectureDiagram id={study.diagramId} />
+                      </div>
+                    </div>
+
+                    <div class="grid gap-px border-t border-[var(--border)] bg-[var(--border)] lg:grid-cols-2">
+                      <div class="bg-[var(--surface)] p-4 sm:p-5">
+                        <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+                          The challenge
+                        </h4>
+                        <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{study.challenge}</p>
+                        <h4 class="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+                          Architecture approach
+                        </h4>
+                        <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{study.architectureSummary}</p>
+                      </div>
+                      <div class="bg-[var(--surface)] p-4 sm:p-5">
+                        <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+                          Key decisions &amp; outcomes
+                        </h4>
+                        <ol class="mt-2 space-y-2.5">
+                          {study.decisions.map((decision) => (
+                            <li class="flex gap-3 text-sm leading-relaxed text-[var(--text-muted)]">
+                              <span aria-hidden="true" class="shrink-0 font-mono text-[var(--accent-cyan)]">
+                                →
+                              </span>
+                              <span>{decision}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[var(--border)] px-4 py-3 sm:px-5">
+                      <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+                        Stack
+                      </span>
+                      <ul class="flex flex-wrap gap-x-3.5 gap-y-1 font-mono text-[11px] text-[var(--text-muted)]" aria-label={`${study.company} technologies`}>
+                        {study.techStack.map((tool) => (
+                          <li>{tool}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- 03 EXPERIENCE -->
+          <section id="experience" class="scroll-mt-20 lg:scroll-mt-10" aria-labelledby="experience-heading">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[var(--text-subtle)]">03</span>
+              <span class="h-px flex-1 bg-[var(--border)]" aria-hidden="true"></span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)]">Experience</span>
+            </div>
+
+            <h2
+              id="experience-heading"
+              class="mt-5 text-2xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-3xl"
+            >
+              Career trajectory.
+            </h2>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
+              Offshore LNG leadership → data analytics → cloud &amp; software engineering → enterprise finance
+              platform. Same discipline at every step: zero-incident production systems.
+            </p>
+
+            <div class="mt-5 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+              {
+                experience.map((role, index) => (
+                  <article class="py-4">
+                    <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-2.5">
+                      <div>
+                        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+                          {role.company}
+                        </p>
+                        <h3 class="mt-1 text-lg font-semibold tracking-[-0.02em] text-[var(--text)]">{role.role}</h3>
+                        <p class="mt-0.5 text-xs text-[var(--text-subtle)]">{role.location}</p>
+                      </div>
+                      <span class="shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+                        {role.period}
+                      </span>
+                    </div>
+
+                    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--text-muted)]">{role.summary}</p>
+
+                    <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-1.5" aria-label={`${role.company} highlights`}>
+                      {role.highlightMetrics.map((metric) => (
+                        <li class="flex items-baseline gap-2">
+                          <span class="font-mono text-sm font-semibold text-[var(--text)]">{metric.value}</span>
+                          <span class="text-xs text-[var(--text-subtle)]">{metric.label}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <details class="group mt-3" open={index === 0}>
+                      <summary class="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-[var(--text)] transition-opacity hover:opacity-75">
+                        <ChevronDown
+                          size={15}
+                          aria-hidden="true"
+                          class="shrink-0 text-[var(--text-subtle)] transition-transform duration-200 group-open:rotate-180"
+                        />
+                        <span class="group-open:hidden">Show detailed accomplishments</span>
+                        <span class="hidden group-open:inline">Hide details</span>
+                      </summary>
+
+                      <div class="mt-3 space-y-4">
+                        {role.groups ? (
+                          role.groups.map((group) => (
+                            <>
+                              <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+                                {group.heading}
+                              </h4>
+                              <ul class="mt-2 space-y-1.5">
+                                {group.bullets.map((bullet) => (
+                                  <li class="flex gap-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                                    <span aria-hidden="true" class="shrink-0 text-[var(--text-subtle)]">
+                                      —
+                                    </span>
+                                    <span>{bullet}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </>
+                          ))
+                        ) : role.bullets ? (
+                          <ul class="space-y-1.5">
+                            {role.bullets.map((bullet) => (
+                              <li class="flex gap-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                                <span aria-hidden="true" class="shrink-0 text-[var(--text-subtle)]">
+                                  —
+                                </span>
+                                <span>{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </div>
+                    </details>
+
+                    <div class="mt-3.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                      <ul
+                        class="flex min-w-0 flex-wrap gap-x-3.5 gap-y-1 font-mono text-[11px] text-[var(--text-subtle)]"
+                        aria-label={`${role.company} technologies and domains`}
+                      >
+                        {role.tags.map((tag) => (
+                          <li>{tag}</li>
+                        ))}
+                      </ul>
+                      {role.caseStudySlug && (
+                        <button
+                          type="button"
+                          data-open-case-study={role.caseStudySlug}
+                          class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 text-sm font-medium text-[var(--accent-cyan)] underline-offset-4 transition-opacity hover:underline hover:opacity-85"
+                        >
+                          View Architecture
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- 04 TECHNICAL STACK -->
+          <section id="stack" class="scroll-mt-20 lg:scroll-mt-10" aria-labelledby="stack-heading">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[var(--text-subtle)]">04</span>
+              <span class="h-px flex-1 bg-[var(--border)]" aria-hidden="true"></span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                Technical Stack
+              </span>
+            </div>
+
+            <h2 id="stack-heading" class="mt-5 text-2xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-3xl">
+              Technical capabilities.
+            </h2>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
+              Production-proven lakehouse, cloud and BI engineering — held to the same release gates and
+              reconciliation standards.
+            </p>
+
+            <div
+              class="v5-frame mt-5 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] md:grid-cols-2"
+            >
+              {
+                skillCategories.map((category, index) => (
+                  <div
+                    class:list={[
+                      "bg-[var(--surface)] p-4",
+                      index === skillCategories.length - 1 && "md:col-span-2",
+                    ]}
+                  >
+                    <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+                      {category.eyebrow}
+                    </p>
+                    <h3 class="mt-1 text-[15px] font-semibold tracking-[-0.02em] text-[var(--text)]">
+                      {category.title}
+                    </h3>
+                    <p class="mt-1 text-[13px] leading-relaxed text-[var(--text-muted)]">{category.description}</p>
+                    <ul class="mt-2.5 flex flex-wrap gap-1.5" aria-label={`${category.title} skills`}>
+                      {category.skills.map((skill) => (
+                        <li class="rounded-md bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[11px] leading-relaxed text-[var(--text-muted)]">
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- 05 OPEN SOURCE & COMMUNITY -->
+          <section id="open-source" class="scroll-mt-20 lg:scroll-mt-10" aria-labelledby="open-source-heading">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[var(--text-subtle)]">05</span>
+              <span class="h-px flex-1 bg-[var(--border)]" aria-hidden="true"></span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)]">Open Source</span>
+            </div>
+
+            <h2
+              id="open-source-heading"
+              class="mt-5 text-2xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-3xl"
+            >
+              Upstream contributions &amp; maintainer work.
+            </h2>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
+              {openSourceSummary.subtitle}{" "}
+              <a
+                href={openSourceSummary.profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="whitespace-nowrap font-medium text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--text)]"
+              >
+                github.com/imranshaiedi-byte ↗
+              </a>
+            </p>
+
+            <div
+              class="v5-frame mt-5 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] md:grid-cols-2"
+            >
+              {
+                openSourceContributions.map((item) => (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group flex flex-col justify-between bg-[var(--surface)] p-4 transition-colors hover:bg-[var(--surface-2)] sm:p-5"
+                  >
+                    <div>
+                      <div class="flex items-center justify-between gap-3 font-mono text-[11px]">
+                        <span class="inline-flex min-w-0 items-center gap-2">
+                          <span
+                            aria-hidden="true"
+                            class:list={[
+                              "h-1.5 w-1.5 shrink-0 rounded-full",
+                              item.kind === "Merged PR" ? "bg-[var(--accent-emerald)]" : "bg-[var(--accent-cyan)]",
+                            ]}
+                          />
+                          <span class="font-medium text-[var(--text)]">{item.kind}</span>
+                          <span class="text-[var(--text-subtle)]">{item.refLabel}</span>
+                        </span>
+                        <span class="flex shrink-0 items-center gap-2.5 text-[var(--text-subtle)]">
+                          {item.repoStars && <span>{item.repoStars}</span>}
+                          <span>{item.date}</span>
+                        </span>
+                      </div>
+                      <p class="mt-2 font-mono text-xs text-[var(--text-muted)]">{item.repo}</p>
+                      <h3 class="mt-1.5 flex items-start justify-between gap-2 text-base font-semibold tracking-[-0.02em] text-[var(--text)]">
+                        <span>{item.title}</span>
+                        <span
+                          aria-hidden="true"
+                          class="shrink-0 text-[var(--text-subtle)] transition-colors group-hover:text-[var(--text)]"
+                        >
+                          ↗
+                        </span>
+                      </h3>
+                      <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">{item.summary}</p>
+                    </div>
+                    <ul
+                      class="mt-3 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3 font-mono text-[11px] text-[var(--text-subtle)]"
+                      aria-label={`${item.repo} tags`}
+                    >
+                      {item.tags.map((tag) => (
+                        <li class="rounded-md border border-[var(--border)] px-2 py-0.5 leading-relaxed">{tag}</li>
+                      ))}
+                    </ul>
+                  </a>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- 06 CREDENTIALS -->
+          <section id="credentials" class="scroll-mt-20 lg:scroll-mt-10" aria-labelledby="credentials-heading">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[var(--text-subtle)]">06</span>
+              <span class="h-px flex-1 bg-[var(--border)]" aria-hidden="true"></span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)]">Credentials</span>
+            </div>
+
+            <h2
+              id="credentials-heading"
+              class="mt-5 text-2xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-3xl"
+            >
+              Education, certifications &amp; beyond.
+            </h2>
+
+            <div
+              class="v5-frame mt-5 grid gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] md:grid-cols-3"
+            >
+              <div class="bg-[var(--surface)] p-4 sm:p-5">
+                <h3 class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-subtle)]">Education</h3>
+                <div class="mt-3 space-y-3">
+                  {profile.education.map((entry) => (
+                    <div>
+                      <p class="text-[15px] font-semibold tracking-[-0.01em] text-[var(--text)]">{entry.degree}</p>
+                      <p class="mt-1 text-sm text-[var(--text-muted)]">
+                        {entry.institution} · {entry.location}
+                      </p>
+                      <p class="mt-2 text-sm font-medium text-[var(--accent-cyan)]">{entry.honours}</p>
+                      <p class="mt-1 font-mono text-[11px] text-[var(--text-subtle)]">
+                        {entry.period} · {entry.credential}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div class="bg-[var(--surface)] p-4 sm:p-5">
+                <h3 class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+                  Certifications
+                </h3>
+                <ul class="mt-3 space-y-2.5">
+                  {profile.certifications.map((cert) => (
+                    <li class="flex gap-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                      <Check size={14} aria-hidden="true" class="mt-0.5 shrink-0 text-[var(--accent-emerald)]" />
+                      <span>{cert}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="bg-[var(--surface)] p-4 sm:p-5">
+                <h3 class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+                  Beyond the platform
+                </h3>
+                <div class="mt-3 space-y-4">
+                  {profile.achievements.map((achievement) => (
+                    <p class="flex items-start gap-2.5 text-sm font-medium leading-relaxed text-[var(--text)]">
+                      <Trophy size={16} aria-hidden="true" class="mt-0.5 shrink-0 text-[var(--accent-cyan)]" />
+                      <span>{achievement}</span>
+                    </p>
+                  ))}
+                </div>
+                <h4 class="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+                  Interests
+                </h4>
+                <ul class="mt-2 flex flex-wrap gap-x-3.5 gap-y-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+                  {profile.interests.map((interest) => (
+                    <li>{interest}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- 07 CONTACT -->
+          <section id="contact" class="scroll-mt-20 lg:scroll-mt-10" aria-labelledby="contact-heading">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[var(--text-subtle)]">07</span>
+              <span class="h-px flex-1 bg-[var(--border)]" aria-hidden="true"></span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)]">Contact</span>
+            </div>
+
+            <h2 id="contact-heading" class="mt-5 text-2xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-3xl">
+              Direct contact.
+            </h2>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
+              {profile.availability}. Based in Selangor / Kuala Lumpur (UTC+8) — Databricks lakehouse architecture,
+              AWS platform leadership, and technical advisory conversations. Short, direct, no forms.
+            </p>
+            <a
+              href={`mailto:${profile.email}`}
+              class="mt-3 inline-block font-mono text-sm text-[var(--text-muted)] underline decoration-[var(--border-strong)] underline-offset-8 transition-colors hover:text-[var(--text)]"
+            >
+              {profile.email}
+            </a>
+
+            <div class="v5-frame mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={`mailto:${profile.email}`}
+                  class="inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-5 py-2.5 text-sm font-semibold text-[var(--bg)] transition-opacity hover:opacity-85"
+                >
+                  <Mail size={15} aria-hidden="true" />
+                  Email Me
+                </a>
+                <button
+                  type="button"
+                  data-copy-email
+                  data-email={profile.email}
+                  class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--border-strong)]"
+                >
+                  <Copy size={15} aria-hidden="true" class="shrink-0 text-[var(--accent-emerald)]" />
+                  <span data-copy-label>Copy email</span>
+                </button>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--border-strong)]"
+                >
+                  <Linkedin size={15} aria-hidden="true" />
+                  LinkedIn
+                  <ArrowUpRight size={13} class="text-[var(--text-subtle)]" aria-hidden="true" />
+                </a>
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--border-strong)]"
+                >
+                  <Github size={15} aria-hidden="true" />
+                  GitHub
+                  <ArrowUpRight size={13} class="text-[var(--text-subtle)]" aria-hidden="true" />
+                </a>
+                <a
+                  href={profile.resumeUrl}
+                  download="Imran_Syafi_Resume.pdf"
+                  class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--border-strong)]"
+                >
+                  <Download size={15} aria-hidden="true" />
+                  Download Resume PDF
+                </a>
+              </div>
+            </div>
+
+            <footer
+              class="mt-6 flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 border-t border-[var(--border)] pt-4 font-mono text-[11px] text-[var(--text-subtle)]"
+            >
+              <span>© {year} {profile.name}</span>
+              <a
+                href="https://portfolio.merong.app"
+                class="transition-colors hover:text-[var(--text)]"
+              >
+                portfolio.merong.app
+              </a>
+              <span>KL, MY · UTC+8</span>
+            </footer>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script is:inline>
+      (function () {
+        /* ---------- Theme (localStorage key: theme, dark by default) ---------- */
+        function syncToggleLabels() {
+          var dark = document.documentElement.classList.contains("dark");
+          document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+            btn.setAttribute(
+              "aria-label",
+              dark ? "Switch to light theme" : "Switch to carbon dark theme",
+            );
+            btn.setAttribute("aria-pressed", dark ? "true" : "false");
+          });
+        }
+        document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var dark = document.documentElement.classList.toggle("dark");
+            try {
+              window.localStorage.setItem("theme", dark ? "dark" : "light");
+            } catch (_) {}
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", dark ? "#09090B" : "#FFFFFF");
+            syncToggleLabels();
+          });
+        });
+        syncToggleLabels();
+
+        /* ---------- Copy email (sidebar + contact) ---------- */
+        document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
+          var label = btn.querySelector("[data-copy-label]");
+          var original = label ? label.textContent : null;
+          var timer = null;
+          btn.addEventListener("click", function () {
+            var email = btn.getAttribute("data-email") || "";
+            function done(ok) {
+              if (!ok || !label) return;
+              label.textContent = "Copied!";
+              label.classList.add("is-copied");
+              window.clearTimeout(timer);
+              timer = window.setTimeout(function () {
+                label.textContent = original;
+                label.classList.remove("is-copied");
+              }, 2000);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).then(
+                function () { done(true); },
+                function () { fallback(); },
+              );
+            } else {
+              fallback();
+            }
+            function fallback() {
+              var ta = document.createElement("textarea");
+              ta.value = email;
+              ta.setAttribute("readonly", "");
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              var ok = false;
+              try { ok = document.execCommand("copy"); } catch (_) {}
+              ta.remove();
+              done(ok);
+            }
+          });
+        });
+
+        /* ---------- Architecture tabs ---------- */
+        var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-study-tab]"));
+        var panels = Array.prototype.slice.call(document.querySelectorAll("[data-study-panel]"));
+
+        function select(slug, opts) {
+          var options = opts || {};
+          var activeTab = null;
+          tabs.forEach(function (t) {
+            var active = t.getAttribute("data-study-tab") === slug;
+            t.setAttribute("aria-selected", active ? "true" : "false");
+            t.tabIndex = active ? 0 : -1;
+            if (active) activeTab = t;
+          });
+          panels.forEach(function (p) {
+            var active = p.getAttribute("data-study-panel") === slug;
+            p.hidden = !active;
+            if (active) p.removeAttribute("hidden");
+          });
+          if (options.focusTab && activeTab) activeTab.focus();
+          if (options.updateHash !== false && slug) {
+            try { history.replaceState(null, "", "#architecture/" + slug); } catch (_) {}
+          }
+        }
+
+        function slugFromHash() {
+          var h = window.location.hash || "";
+          var prefix = "#architecture/";
+          return h.indexOf(prefix) === 0 ? h.slice(prefix.length) : null;
+        }
+
+        function reduceMotion() {
+          return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        }
+
+        window.__selectCaseStudy = function (slug) {
+          if (!slug) return;
+          select(String(slug));
+          var section = document.getElementById("architecture");
+          if (section) {
+            section.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+          }
+        };
+
+        tabs.forEach(function (tab, index) {
+          tab.addEventListener("click", function () {
+            select(tab.getAttribute("data-study-tab"));
+          });
+          tab.addEventListener("keydown", function (e) {
+            var next = null;
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (index + 1) % tabs.length;
+            else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (index - 1 + tabs.length) % tabs.length;
+            else if (e.key === "Home") next = 0;
+            else if (e.key === "End") next = tabs.length - 1;
+            if (next !== null) {
+              e.preventDefault();
+              select(tabs[next].getAttribute("data-study-tab"), { focusTab: true });
+            }
+          });
+        });
+
+        document.addEventListener("click", function (e) {
+          var el = e.target && e.target.closest ? e.target.closest("[data-open-case-study]") : null;
+          if (!el) return;
+          var slug = el.getAttribute("data-open-case-study");
+          if (slug) {
+            e.preventDefault();
+            window.__selectCaseStudy(slug);
+          }
+        });
+
+        window.addEventListener("hashchange", function () {
+          var slug = slugFromHash();
+          if (slug && tabs.some(function (t) { return t.getAttribute("data-study-tab") === slug; })) {
+            select(slug, { updateHash: false });
+          }
+        });
+
+        (function initTabs() {
+          var slug = slugFromHash();
+          if (slug && tabs.some(function (t) { return t.getAttribute("data-study-tab") === slug; })) {
+            select(slug, { updateHash: false });
+          } else if (tabs[0]) {
+            select(tabs[0].getAttribute("data-study-tab"), { updateHash: false });
+          }
+        })();
+
+        /* ---------- Scroll-spy for the desktop rail (deterministic) ---------- */
+        var railLinks = Array.prototype.slice.call(document.querySelectorAll("[data-nav-link]"));
+        var railSections = railLinks
+          .map(function (link) {
+            return document.getElementById(link.getAttribute("data-nav-link"));
+          })
+          .filter(Boolean);
+        function setActive(id) {
+          railLinks.forEach(function (link) {
+            var active = link.getAttribute("data-nav-link") === id;
+            link.classList.toggle("is-active", active);
+            if (active) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
+          });
+        }
+        function updateScrollSpy() {
+          if (!railSections.length) return;
+          if (window.scrollY < 100) {
+            setActive(railSections[0].id);
+            return;
+          }
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+            setActive(railSections[railSections.length - 1].id);
+            return;
+          }
+          var current = railSections[0].id;
+          for (var i = 0; i < railSections.length; i++) {
+            if (railSections[i].getBoundingClientRect().top <= 180) {
+              current = railSections[i].id;
+            }
+          }
+          setActive(current);
+        }
+        window.addEventListener("scroll", updateScrollSpy, { passive: true });
+        window.addEventListener("resize", updateScrollSpy, { passive: true });
+        updateScrollSpy();
+        railLinks.forEach(function (link) {
+          link.addEventListener("click", function () {
+            setActive(link.getAttribute("data-nav-link"));
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,410 @@
+---
+import type { CaseStudy } from "../../data/caseStudies";
+
+interface Props {
+  id: CaseStudy["diagramId"];
+}
+
+const { id } = Astro.props;
+
+const labels: Record<CaseStudy["diagramId"], string> = {
+  "averis-lakehouse":
+    "Enterprise Finance Medallion Lakehouse architecture diagram: SAP ECC, SAP BW and email planning workbooks flow through Bronze Auto Loader and Silver Lakeflow DLT into Unity Catalog metric views and Databricks AI/BI dashboards, governed by GitHub Actions CI/CD.",
+  "goto-cloud-migration":
+    "Zero-downtime cloud migration architecture diagram: Web API and Pendo flow through hardened AWS Lambdas and Databricks to Marketo REST and Syncari, with an S3 to PostgreSQL reporting path and CloudWatch observability.",
+  "hexagon-bigquery-modernization":
+    "Zero-to-one data warehouse diagram: seven source platforms ingested via Fivetran and REST APIs into a unified warehouse, alongside 170 legacy SQL scripts refactored onto production BigQuery, under GitHub CI/CD governance.",
+  "foodpanda-analytics-ml":
+    "Revenue analytics architecture diagram: warehouse sources processed with BigQuery and Python feed Tableau BI dashboards, Connected Sheets reporting and a predictive ML model for targeted vouchers.",
+};
+
+const label = labels[id];
+const SANS = "Plus Jakarta Sans, ui-sans-serif, sans-serif";
+const MONO = "JetBrains Mono, ui-monospace, monospace";
+---
+
+<svg
+  viewBox="0 0 880 280"
+  class="w-full h-auto block"
+  role="img"
+  aria-label={label}
+>
+  <title>{label}</title>
+
+  {id === "averis-lakehouse" && (
+    <g>
+      <defs>
+        <marker
+          id={`arrow-${id}`}
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="6.5"
+          markerHeight="6.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-muted)" />
+        </marker>
+        <pattern
+          id={`dots-${id}`}
+          width="24"
+          height="24"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="1.2" cy="1.2" r="1.1" fill="var(--text-muted)" opacity="0.2" />
+        </pattern>
+        <clipPath id={`clip-${id}-bronze`}>
+          <rect x="222" y="88" width="145" height="96" rx="10" />
+        </clipPath>
+        <clipPath id={`clip-${id}-silver`}>
+          <rect x="410" y="88" width="155" height="96" rx="10" />
+        </clipPath>
+        <clipPath id={`clip-${id}-gold-top`}>
+          <rect x="608" y="52" width="248" height="72" rx="10" />
+        </clipPath>
+        <clipPath id={`clip-${id}-gold-bottom`}>
+          <rect x="608" y="144" width="248" height="72" rx="10" />
+        </clipPath>
+      </defs>
+
+      <rect x="1" y="1" width="878" height="278" rx="12" fill="var(--bg)" stroke="var(--border)" stroke-width="1.25" />
+      <rect x="1" y="1" width="878" height="278" rx="12" fill={`url(#dots-${id})`} />
+
+      <!-- Sources -->
+      <g>
+        <rect x="24" y="28" width="155" height="54" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="101.5" y="51" text-anchor="middle" font-family={SANS} font-size="12" font-weight="700" fill="var(--text)">SAP ECC</text>
+        <text x="101.5" y="68" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">GL / Actuals</text>
+      </g>
+      <g>
+        <rect x="24" y="96" width="155" height="54" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="101.5" y="119" text-anchor="middle" font-family={SANS} font-size="12" font-weight="700" fill="var(--text)">SAP BW</text>
+        <text x="101.5" y="136" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Country Mix / WACC</text>
+      </g>
+      <g>
+        <rect x="24" y="164" width="155" height="54" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="101.5" y="187" text-anchor="middle" font-family={SANS} font-size="12" font-weight="700" fill="var(--text)">Email Workbooks</text>
+        <text x="101.5" y="204" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Finance Planning</text>
+      </g>
+
+      <!-- Bronze -->
+      <g>
+        <rect x="222" y="88" width="145" height="96" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <g clip-path={`url(#clip-${id}-bronze)`}>
+          <rect x="222" y="88" width="145" height="6" fill="var(--accent-bronze)" />
+        </g>
+        <text x="294.5" y="122" text-anchor="middle" font-family={SANS} font-size="13" font-weight="800" letter-spacing="1.5" fill="var(--text)">BRONZE</text>
+        <text x="294.5" y="140" text-anchor="middle" font-family={MONO} font-size="10" fill="var(--text-muted)">Auto Loader + S3</text>
+        <text x="294.5" y="156" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Raw + Audit Trail</text>
+      </g>
+
+      <!-- Silver -->
+      <g>
+        <rect x="410" y="88" width="155" height="96" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <g clip-path={`url(#clip-${id}-silver)`}>
+          <rect x="410" y="88" width="155" height="6" fill="var(--accent-silver)" />
+        </g>
+        <text x="487.5" y="122" text-anchor="middle" font-family={SANS} font-size="13" font-weight="800" letter-spacing="1.5" fill="var(--text)">SILVER</text>
+        <text x="487.5" y="140" text-anchor="middle" font-family={MONO} font-size="10" fill="var(--text-muted)">Lakeflow DLT</text>
+        <text x="487.5" y="156" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">FIFO COGS &amp; GL Rules</text>
+      </g>
+
+      <!-- Gold -->
+      <g>
+        <rect x="608" y="52" width="248" height="72" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <g clip-path={`url(#clip-${id}-gold-top)`}>
+          <rect x="608" y="52" width="248" height="6" fill="var(--accent-gold)" />
+        </g>
+        <text x="732" y="84" text-anchor="middle" font-family={SANS} font-size="12.5" font-weight="700" fill="var(--text)">GOLD · Unity Catalog</text>
+        <text x="732" y="102" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">20+ Governed Metric Views</text>
+      </g>
+      <g>
+        <rect x="608" y="144" width="248" height="72" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <g clip-path={`url(#clip-${id}-gold-bottom)`}>
+          <rect x="608" y="144" width="248" height="6" fill="var(--accent-gold)" />
+        </g>
+        <text x="732" y="176" text-anchor="middle" font-family={SANS} font-size="12.5" font-weight="700" fill="var(--text)">Databricks AI/BI</text>
+        <text x="732" y="194" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">20+ Dashboards · Auto Close</text>
+      </g>
+
+      <!-- Arrows -->
+      <g fill="none" stroke="var(--text-muted)" stroke-width="1.6" opacity="0.85">
+        <path d="M 179 55 H 201 L 221 112" marker-end={`url(#arrow-${id})`} />
+        <path d="M 179 123 H 205 L 221 136" marker-end={`url(#arrow-${id})`} />
+        <path d="M 179 191 H 201 L 221 160" marker-end={`url(#arrow-${id})`} />
+        <path d="M 367 136 H 409" marker-end={`url(#arrow-${id})`} />
+        <path d="M 565 136 H 588 L 607 88" marker-end={`url(#arrow-${id})`} />
+        <path d="M 565 136 H 588 L 607 180" marker-end={`url(#arrow-${id})`} />
+      </g>
+
+      <!-- Governance bar -->
+      <g>
+        <rect x="222" y="232" width="634" height="30" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="539" y="251" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">CI/CD: GitHub Actions + Asset Bundles (dev → pre-prod → prod) · Prod→Sandbox Sync · 67m → 17–19m</text>
+      </g>
+    </g>
+  )}
+
+  {id === "goto-cloud-migration" && (
+    <g>
+      <defs>
+        <marker
+          id={`arrow-${id}`}
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="6.5"
+          markerHeight="6.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-muted)" />
+        </marker>
+        <pattern
+          id={`dots-${id}`}
+          width="24"
+          height="24"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="1.2" cy="1.2" r="1.1" fill="var(--text-muted)" opacity="0.2" />
+        </pattern>
+        <clipPath id={`clip-${id}-emerald`}>
+          <rect x="196" y="56" width="160" height="100" rx="10" />
+        </clipPath>
+        <clipPath id={`clip-${id}-gold`}>
+          <rect x="393" y="56" width="140" height="100" rx="10" />
+        </clipPath>
+      </defs>
+
+      <rect x="1" y="1" width="878" height="278" rx="12" fill="var(--bg)" stroke="var(--border)" stroke-width="1.25" />
+      <rect x="1" y="1" width="878" height="278" rx="12" fill={`url(#dots-${id})`} />
+
+      <text x="24" y="38" font-family={MONO} font-size="9" letter-spacing="2" fill="var(--text-subtle)">END-TO-END PIPELINE</text>
+
+      <!-- Box 1 -->
+      <g>
+        <rect x="24" y="56" width="135" height="100" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="91.5" y="98" text-anchor="middle" font-family={SANS} font-size="12" font-weight="700" fill="var(--text)">Web API &amp; Pendo</text>
+        <text x="91.5" y="116" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">1-Click MQL Guides</text>
+      </g>
+      <!-- Box 2 -->
+      <g>
+        <rect x="196" y="56" width="160" height="100" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <g clip-path={`url(#clip-${id}-emerald)`}>
+          <rect x="196" y="56" width="160" height="6" fill="var(--accent-emerald)" />
+        </g>
+        <text x="276" y="98" text-anchor="middle" font-family={SANS} font-size="12" font-weight="700" fill="var(--text)">150+ AWS Lambdas</text>
+        <text x="276" y="116" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Secrets Mgr · 180+ Fn</text>
+      </g>
+      <!-- Box 3 -->
+      <g>
+        <rect x="393" y="56" width="140" height="100" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <g clip-path={`url(#clip-${id}-gold)`}>
+          <rect x="393" y="56" width="140" height="6" fill="var(--accent-gold)" />
+        </g>
+        <text x="463" y="98" text-anchor="middle" font-family={SANS} font-size="12" font-weight="700" fill="var(--text)">Databricks</text>
+        <text x="463" y="116" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">TrimPartition Jobs</text>
+      </g>
+      <!-- Box 4 -->
+      <g>
+        <rect x="570" y="56" width="138" height="100" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="639" y="98" text-anchor="middle" font-family={SANS} font-size="12" font-weight="700" fill="var(--text)">Marketo REST</text>
+        <text x="639" y="116" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">P1 ↔ P2 Toggle</text>
+      </g>
+      <!-- Box 5 -->
+      <g>
+        <rect x="742" y="56" width="116" height="100" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="800" y="98" text-anchor="middle" font-family={SANS} font-size="12" font-weight="700" fill="var(--text)">Syncari</text>
+        <text x="800" y="116" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">DynamoDB Retry</text>
+      </g>
+
+      <!-- Arrows -->
+      <g fill="none" stroke="var(--text-muted)" stroke-width="1.6" opacity="0.85">
+        <path d="M 159 106 H 195" marker-end={`url(#arrow-${id})`} />
+        <path d="M 356 106 H 392" marker-end={`url(#arrow-${id})`} />
+        <path d="M 533 106 H 569" marker-end={`url(#arrow-${id})`} />
+        <path d="M 708 106 H 741" marker-end={`url(#arrow-${id})`} />
+      </g>
+
+      <!-- Secondary bars -->
+      <g>
+        <rect x="24" y="198" width="410" height="54" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="229" y="218" text-anchor="middle" font-family={MONO} font-size="8.5" letter-spacing="1.8" fill="var(--text-subtle)">REPORTING PATH</text>
+        <text x="229" y="237" text-anchor="middle" font-family={MONO} font-size="10" fill="var(--text)">Syncari Synapse + AWS S3 → PostgreSQL</text>
+      </g>
+      <g>
+        <rect x="456" y="198" width="402" height="54" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="657" y="218" text-anchor="middle" font-family={MONO} font-size="8.5" letter-spacing="1.8" fill="var(--text-subtle)">OBSERVABILITY</text>
+        <text x="657" y="237" text-anchor="middle" font-family={MONO} font-size="10" fill="var(--text)">CloudWatch · EventBridge · Azure Databricks (NPS 10)</text>
+      </g>
+    </g>
+  )}
+
+  {id === "hexagon-bigquery-modernization" && (
+    <g>
+      <defs>
+        <marker
+          id={`arrow-${id}`}
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="6.5"
+          markerHeight="6.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-muted)" />
+        </marker>
+        <pattern
+          id={`dots-${id}`}
+          width="24"
+          height="24"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="1.2" cy="1.2" r="1.1" fill="var(--text-muted)" opacity="0.2" />
+        </pattern>
+      </defs>
+
+      <rect x="1" y="1" width="878" height="278" rx="12" fill="var(--bg)" stroke="var(--border)" stroke-width="1.25" />
+      <rect x="1" y="1" width="878" height="278" rx="12" fill={`url(#dots-${id})`} />
+
+      <text x="24" y="20" font-family={MONO} font-size="9" letter-spacing="2" fill="var(--accent-gold)">HEXAGON · 0 → 1 DATA WAREHOUSE</text>
+
+      <!-- Top track -->
+      <g>
+        <rect x="24" y="28" width="252" height="72" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="150" y="60" text-anchor="middle" font-family={SANS} font-size="12.5" font-weight="700" fill="var(--text)">7 Source Platforms</text>
+        <text x="150" y="78" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Siloed Ops Data</text>
+      </g>
+      <g>
+        <rect x="314" y="28" width="252" height="72" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="440" y="60" text-anchor="middle" font-family={SANS} font-size="12.5" font-weight="700" fill="var(--text)">Fivetran + REST APIs</text>
+        <text x="440" y="78" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Centralized ETL</text>
+      </g>
+      <g>
+        <rect x="604" y="28" width="252" height="72" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="730" y="60" text-anchor="middle" font-family={SANS} font-size="12.5" font-weight="700" fill="var(--text)">Unified Data Warehouse</text>
+        <text x="730" y="78" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Single Governed Source</text>
+      </g>
+
+      <text x="24" y="122" font-family={MONO} font-size="9" letter-spacing="2" fill="var(--accent-emerald)">INTERNAL 2X · 170-SCRIPT MODERNIZATION</text>
+
+      <!-- Middle track -->
+      <g>
+        <rect x="24" y="132" width="252" height="72" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="150" y="164" text-anchor="middle" font-family={SANS} font-size="12.5" font-weight="700" fill="var(--text)">170 Legacy SQL Scripts</text>
+        <text x="150" y="182" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">High Cost / Drift</text>
+      </g>
+      <g>
+        <rect x="314" y="132" width="252" height="72" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="440" y="164" text-anchor="middle" font-family={SANS} font-size="12.5" font-weight="700" fill="var(--text)">SQL Refactor &amp; Standards</text>
+        <text x="440" y="182" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">BigQuery Optimization</text>
+      </g>
+      <g>
+        <rect x="604" y="132" width="252" height="72" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="730" y="164" text-anchor="middle" font-family={SANS} font-size="12.5" font-weight="700" fill="var(--text)">Production BigQuery</text>
+        <text x="730" y="182" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Lower Spend · Fast Jobs</text>
+      </g>
+
+      <!-- Arrows -->
+      <g fill="none" stroke="var(--text-muted)" stroke-width="1.6" opacity="0.85">
+        <path d="M 276 64 H 313" marker-end={`url(#arrow-${id})`} />
+        <path d="M 566 64 H 603" marker-end={`url(#arrow-${id})`} />
+        <path d="M 276 168 H 313" marker-end={`url(#arrow-${id})`} />
+        <path d="M 566 168 H 603" marker-end={`url(#arrow-${id})`} />
+      </g>
+
+      <!-- Governance bar -->
+      <g>
+        <rect x="24" y="224" width="832" height="36" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="440" y="246" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Engineering Culture: GitHub CI/CD · Mandatory PR Reviews · Explicit Ownership · 140+ Hiring Screens</text>
+      </g>
+    </g>
+  )}
+
+  {id === "foodpanda-analytics-ml" && (
+    <g>
+      <defs>
+        <marker
+          id={`arrow-${id}`}
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="6.5"
+          markerHeight="6.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-muted)" />
+        </marker>
+        <pattern
+          id={`dots-${id}`}
+          width="24"
+          height="24"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="1.2" cy="1.2" r="1.1" fill="var(--text-muted)" opacity="0.2" />
+        </pattern>
+        <clipPath id={`clip-${id}-gold`}>
+          <rect x="232" y="88" width="185" height="96" rx="10" />
+        </clipPath>
+        <clipPath id={`clip-${id}-emerald`}>
+          <rect x="462" y="28" width="394" height="64" rx="10" />
+        </clipPath>
+        <clipPath id={`clip-${id}-bronze`}>
+          <rect x="462" y="184" width="394" height="64" rx="10" />
+        </clipPath>
+      </defs>
+
+      <rect x="1" y="1" width="878" height="278" rx="12" fill="var(--bg)" stroke="var(--border)" stroke-width="1.25" />
+      <rect x="1" y="1" width="878" height="278" rx="12" fill={`url(#dots-${id})`} />
+
+      <!-- Column 1 -->
+      <g>
+        <rect x="24" y="88" width="165" height="96" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="106.5" y="122" text-anchor="middle" font-family={SANS} font-size="12" font-weight="700" fill="var(--text)">Warehouse Sources</text>
+        <text x="106.5" y="140" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">7 Migrated BigQuery</text>
+        <text x="106.5" y="156" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Tables</text>
+      </g>
+
+      <!-- Column 2 -->
+      <g>
+        <rect x="232" y="88" width="185" height="96" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <g clip-path={`url(#clip-${id}-gold)`}>
+          <rect x="232" y="88" width="185" height="6" fill="var(--accent-gold)" />
+        </g>
+        <text x="324.5" y="122" text-anchor="middle" font-family={SANS} font-size="12" font-weight="700" fill="var(--text)">BigQuery + Python</text>
+        <text x="324.5" y="140" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Data Cleaning (-50% Err)</text>
+        <text x="324.5" y="156" text-anchor="middle" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Automation (400+ hrs/yr)</text>
+      </g>
+
+      <!-- Column 3 modules -->
+      <g>
+        <rect x="462" y="28" width="394" height="64" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <g clip-path={`url(#clip-${id}-emerald)`}>
+          <rect x="462" y="28" width="394" height="6" fill="var(--accent-emerald)" />
+        </g>
+        <text x="486" y="57" font-family={SANS} font-size="12.5" font-weight="700" fill="var(--text)">Tableau BI Dashboards</text>
+        <text x="486" y="75" font-family={MONO} font-size="9.5" fill="var(--text-muted)">JAKIM Halal (Bekal) · Zone &amp; Rider KPIs</text>
+      </g>
+      <g>
+        <rect x="462" y="106" width="394" height="64" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <text x="486" y="135" font-family={SANS} font-size="12.5" font-weight="700" fill="var(--text)">Connected Sheets</text>
+        <text x="486" y="153" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Automated Reporting (75% Faster)</text>
+      </g>
+      <g>
+        <rect x="462" y="184" width="394" height="64" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+        <g clip-path={`url(#clip-${id}-bronze)`}>
+          <rect x="462" y="184" width="394" height="6" fill="var(--accent-bronze)" />
+        </g>
+        <text x="486" y="213" font-family={SANS} font-size="12.5" font-weight="700" fill="var(--text)">Predictive ML Model</text>
+        <text x="486" y="231" font-family={MONO} font-size="9.5" fill="var(--text-muted)">Targeted Vouchers (+15% Revenue Impact)</text>
+      </g>
+
+      <!-- Arrows -->
+      <g fill="none" stroke="var(--text-muted)" stroke-width="1.6" opacity="0.85">
+        <path d="M 189 136 H 231" marker-end={`url(#arrow-${id})`} />
+        <path d="M 417 136 H 438 L 461 60" marker-end={`url(#arrow-${id})`} />
+        <path d="M 417 138 H 461" marker-end={`url(#arrow-${id})`} />
+        <path d="M 417 136 H 438 L 461 216" marker-end={`url(#arrow-${id})`} />
+      </g>
+    </g>
+  )}
+</svg>
