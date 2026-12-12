@@ -98,10 +98,10 @@ export const experience: ExperienceRole[] = [
   {
     company: "2X Marketing",
     role: "Data Operations Specialist → Software Engineer",
-    location: "TTDI, Kuala Lumpur",
+    location: "TTDI, Kuala Lumpur · Fully Remote (GoTo)",
     period: "2024 — 2026",
     summary:
-      "Progressed from Data Operations Specialist to Software Engineer, owning strategic infrastructure for GoTo, internal platform engineering, and a greenfield warehouse build for Hexagon — 55+ solutions delivered at NPS 10.",
+      "Progressed from Data Operations Specialist to Software Engineer operating fully remote for GoTo's distributed stakeholders — owning strategic AWS/Databricks infrastructure, internal platform engineering, and a greenfield warehouse build for Hexagon (55+ solutions delivered at NPS 10).",
     highlightMetrics: [
       { value: "55+ solutions", label: "Delivered for GoTo" },
       { value: "NPS 10", label: "Client score, Oct 2024" },

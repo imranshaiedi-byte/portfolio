@@ -51,7 +51,7 @@ export const profile: Profile = {
   role: "Senior Data Engineer",
   title: "Muhammad Imran Syafi — Senior Data Engineer",
   description:
-    "Senior Data Engineer with 8+ years building enterprise Databricks/AWS/Azure lakehouses, SAP ECC/BW finance automation and governed CI/CD platforms. Selangor / Kuala Lumpur, Malaysia.",
+    "Senior Data Engineer with 8+ years building enterprise Databricks/AWS/Azure lakehouses, SAP ECC/BW finance automation and governed CI/CD platforms. Based in Malaysia (UTC+8), open to fully remote roles.",
   location: "Selangor / Kuala Lumpur, Malaysia",
   addressLocality: "Selangor",
   addressCountry: "Malaysia",
@@ -64,7 +64,7 @@ export const profile: Profile = {
   siteUrl: "https://portfolio.merong.app",
   summary:
     "Senior Data Engineer with 8+ years architecting enterprise lakehouse platforms on Databricks, AWS and Azure — serving as technical owner for a 10-engineer finance data platform team, automating SAP ECC/BW management reporting, and enforcing CI/CD and Unity Catalog governance across Medallion pipelines.",
-  availability: "Open to senior data platform & lakehouse leadership conversations",
+  availability: "Open to fully remote & KL/Selangor senior data engineering roles",
   impactMetrics: [
     {
       value: "8+ yrs",
