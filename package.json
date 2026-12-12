@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Career portfolio for Muhammad Imran Syafi — Senior Data Engineer & Technical Lead (portfolio.merong.app)",
+  "description": "Career portfolio for Muhammad Imran Syafi — Senior Data Engineer (portfolio.merong.app)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

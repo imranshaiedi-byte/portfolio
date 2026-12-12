@@ -1,0 +1,124 @@
+---
+import { ArrowRight, ArrowUpRight } from "lucide-astro";
+import type { CaseStudy } from "../data/caseStudies";
+
+interface Props {
+  study: CaseStudy;
+  index: number;
+  featured?: boolean;
+}
+
+const { study, index, featured = false } = Astro.props;
+
+const shortTitles: Record<string, string> = {
+  "averis-lakehouse": "A finance close built on one trusted source.",
+  "goto-cloud-migration": "A zero-downtime migration at serverless scale.",
+  "hexagon-bigquery-modernization": "From seven silos to one warehouse.",
+  "foodpanda-analytics-ml": "Analytics that moved the business forward.",
+};
+
+const summaries: Record<string, string> = {
+  "averis-lakehouse": "Rebuilt multi-business-unit finance reporting as a governed Databricks lakehouse, replacing fragmented Excel close packs with auditable self-service analytics.",
+  "goto-cloud-migration": "Moved GoTo’s Marketo estate across 150+ AWS Lambda functions while hardening credentials and preserving service throughout.",
+  "hexagon-bigquery-modernization": "Designed Hexagon’s first centralized data platform, then brought the same engineering discipline to a 170-script BigQuery estate.",
+  "foodpanda-analytics-ml": "Built trusted BigQuery analytics, compliance dashboards, and reporting automation for Foodpanda Malaysia.",
+};
+
+const flows: Record<string, string[]> = {
+  "averis-lakehouse": ["SAP ECC · BW · Planning", "Bronze → Silver → Gold", "Governed finance metrics"],
+  "goto-cloud-migration": ["Web API · Pendo", "180+ hardened functions", "Marketo · Syncari"],
+  "hexagon-bigquery-modernization": ["7 source platforms", "Fivetran · REST APIs", "Unified BigQuery"],
+  "foodpanda-analytics-ml": ["BigQuery sources", "SQL · Python", "Tableau · Automation"],
+};
+---
+
+{featured ? (
+  <article class="case-card overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface)]">
+    <div class="grid lg:grid-cols-[1.02fr_0.98fr]">
+      <div class="flex flex-col p-6 sm:p-8 lg:p-10">
+        <div class="flex items-center justify-between gap-4">
+          <p class="eyebrow text-[var(--accent)]">Featured case study</p>
+          <span class="font-mono text-xs text-[var(--text-subtle)]">0{index}</span>
+        </div>
+        <p class="mt-8 font-mono text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">{study.company} · {study.period}</p>
+        <h3 class="display-title mt-3 max-w-xl text-[2rem] leading-[1.12] sm:text-[2.5rem]">{shortTitles[study.slug]}</h3>
+        <p class="mt-5 max-w-xl text-[15px] leading-7 text-[var(--text-muted)]">{summaries[study.slug]}</p>
+
+        <div class="mt-8 grid grid-cols-2 gap-5 border-y border-[var(--border)] py-5">
+          {study.metrics.slice(0, 2).map((metric) => (
+            <div>
+              <p class="text-xl font-bold tracking-[-0.035em]">{metric.value}</p>
+              <p class="mt-1 text-xs leading-5 text-[var(--text-subtle)]">{metric.label}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-auto pt-7">
+          <a href={`/work/${study.slug}`} class="arrow-link text-[var(--accent)]">
+            Read the Averis case study
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <div class="grid-texture relative flex min-h-[390px] items-center overflow-hidden border-t border-[var(--border)] bg-[var(--surface-2)] p-6 sm:p-9 lg:border-l lg:border-t-0">
+        <div class="absolute right-6 top-6 font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--text-subtle)]">System 01 / Finance lakehouse</div>
+        <div class="mx-auto w-full max-w-[410px] space-y-3 pt-5">
+          {flows[study.slug].map((label, flowIndex) => (
+            <div>
+              <div class:list={[
+                "flow-node flex min-h-[68px] items-center justify-between rounded-xl px-5",
+                flowIndex === 1 && "border-[var(--accent)]",
+              ]}>
+                <div>
+                  <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--text-subtle)]">{flowIndex === 0 ? "Sources" : flowIndex === 1 ? "Platform" : "Outcome"}</p>
+                  <p class="mt-1.5 text-sm font-bold tracking-[-0.02em]">{label}</p>
+                </div>
+                <span class:list={["h-2 w-2 rounded-full", flowIndex === 2 ? "bg-[var(--accent)]" : "bg-[var(--text-subtle)]"]}></span>
+              </div>
+              {flowIndex < 2 && <div class="py-1 text-center font-mono text-sm text-[var(--accent)]" aria-hidden="true">↓</div>}
+            </div>
+          ))}
+          <div class="flex items-center justify-between px-1 pt-2 font-mono text-[10px] text-[var(--text-subtle)]">
+            <span>Unity Catalog governed</span>
+            <span class="text-[var(--accent)]">Zero output variance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+) : (
+  <article class="case-card flex h-full flex-col overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface)]">
+    <div class="grid-texture border-b border-[var(--border)] bg-[var(--surface-2)] p-5 sm:p-6">
+      <div class="flex items-center justify-between">
+        <span class="eyebrow text-[var(--text-subtle)]">System 0{index}</span>
+        <span class="font-mono text-[10px] text-[var(--text-subtle)]">{study.period}</span>
+      </div>
+      <div class="mt-8 flex items-center gap-2" aria-hidden="true">
+        {flows[study.slug].map((label, flowIndex) => (
+          <>
+            <div class="flow-node flex min-h-[74px] min-w-0 flex-1 items-center justify-center rounded-lg px-2 text-center font-mono text-[9px] leading-4 text-[var(--text-muted)]">{label}</div>
+            {flowIndex < 2 && <ArrowRight size={13} class="shrink-0 text-[var(--accent)]" />}
+          </>
+        ))}
+      </div>
+    </div>
+    <div class="flex flex-1 flex-col p-6 sm:p-7">
+      <p class="eyebrow text-[var(--accent)]">{study.company}</p>
+      <h3 class="display-title mt-3 text-[1.65rem] leading-[1.2]">{shortTitles[study.slug]}</h3>
+      <p class="mt-4 text-sm leading-6 text-[var(--text-muted)]">{summaries[study.slug]}</p>
+      <div class="mt-7 flex gap-7 border-t border-[var(--border)] pt-5">
+        {study.metrics.slice(0, 2).map((metric) => (
+          <div class="min-w-0 flex-1">
+            <p class="text-lg font-bold tracking-[-0.03em]">{metric.value}</p>
+            <p class="mt-1 text-[11px] leading-4 text-[var(--text-subtle)]">{metric.label}</p>
+          </div>
+        ))}
+      </div>
+      <a href={`/work/${study.slug}`} class="arrow-link mt-auto pt-7 text-[var(--accent)]">
+        Explore case study
+        <ArrowUpRight size={16} aria-hidden="true" />
+      </a>
+    </div>
+  </article>
+)}

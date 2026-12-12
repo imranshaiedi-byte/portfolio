@@ -1,0 +1,114 @@
+---
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-astro";
+
+interface Props {
+  active?: "work" | "experience" | "about" | "contact";
+}
+
+const { active } = Astro.props;
+const navItems = [
+  { label: "Work", href: "/#work", id: "work" },
+  { label: "Experience", href: "/#experience", id: "experience" },
+  { label: "About", href: "/#about", id: "about" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--header)] backdrop-blur-xl">
+  <div class="container-shell flex h-[72px] items-center justify-between gap-5">
+    <a href="/" class="group flex min-h-11 items-center gap-3" aria-label="Imran Syafi — home">
+      <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--text)] font-mono text-[11px] font-semibold text-[var(--bg)]">IS</span>
+      <span class="leading-none">
+        <span class="block text-sm font-bold tracking-[-0.025em]">imran.syafi</span>
+        <span class="mt-1 hidden font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--text-subtle)] sm:block">Data platform engineer</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            "flex min-h-11 items-center rounded-full px-4 text-[13px] font-semibold transition-colors hover:bg-[var(--surface-2)]",
+            active === item.id ? "text-[var(--text)]" : "text-[var(--text-muted)]",
+          ]}
+          aria-current={active === item.id ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Switch color theme"
+        class="flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+      >
+        <Sun size={17} class="hidden dark:block" aria-hidden="true" />
+        <Moon size={17} class="block dark:hidden" aria-hidden="true" />
+      </button>
+      <span class="hidden sm:inline-flex">
+        <a href="mailto:imranshaiedi@gmail.com" class="button-primary !min-h-10 whitespace-nowrap px-4 text-xs">
+          Let's talk
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      </span>
+      <button
+        type="button"
+        data-menu-toggle
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        class="flex h-11 w-11 items-center justify-center rounded-full text-[var(--text)] transition-colors hover:bg-[var(--surface-2)] md:hidden"
+      >
+        <Menu size={20} data-menu-open aria-hidden="true" />
+        <X size={20} data-menu-close class="hidden" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-navigation" class="hidden border-t border-[var(--border)] bg-[var(--bg)] px-4 py-4 md:hidden" aria-label="Mobile navigation">
+    <div class="mx-auto flex max-w-[1240px] flex-col">
+      {navItems.map((item, index) => (
+        <a href={item.href} class="flex min-h-12 items-center justify-between border-b border-[var(--border)] text-base font-semibold">
+          <span>{item.label}</span>
+          <span class="font-mono text-[11px] text-[var(--text-subtle)]">0{index + 1}</span>
+        </a>
+      ))}
+      <a href="mailto:imranshaiedi@gmail.com" class="mt-4 flex min-h-12 items-center justify-between text-base font-semibold text-[var(--accent)]">
+        Start a conversation
+        <ArrowUpRight size={18} aria-hidden="true" />
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.querySelector("[data-menu-toggle]");
+    const menu = document.getElementById("mobile-navigation");
+    const openIcon = document.querySelector("[data-menu-open]");
+    const closeIcon = document.querySelector("[data-menu-close]");
+    if (toggle && menu) {
+      const setMenu = (open) => {
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        menu.classList.toggle("hidden", !open);
+        openIcon?.classList.toggle("hidden", open);
+        closeIcon?.classList.toggle("hidden", !open);
+      };
+      toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+      menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+    }
+
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const dark = document.documentElement.classList.toggle("dark");
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (_) {}
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", dark ? "#0c0f0d" : "#f5f5f1");
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,20 @@
+---
+import { Github, Linkedin } from "lucide-astro";
+import { profile } from "../data/profile";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-[var(--border)]">
+  <div class="container-shell flex flex-col gap-5 py-7 text-xs text-[var(--text-subtle)] sm:flex-row sm:items-center sm:justify-between">
+    <p>© {year} {profile.name}</p>
+    <p class="font-mono text-[11px]">Kuala Lumpur, Malaysia · UTC+8</p>
+    <div class="flex items-center gap-1">
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]" aria-label="LinkedIn">
+        <Linkedin size={16} aria-hidden="true" />
+      </a>
+      <a href={profile.github} target="_blank" rel="noopener noreferrer" class="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]" aria-label="GitHub">
+        <Github size={16} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</footer>

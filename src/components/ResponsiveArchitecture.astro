@@ -1,0 +1,54 @@
+---
+import ArchitectureDiagram from "./diagrams/ArchitectureDiagram.astro";
+import type { CaseStudy } from "../data/caseStudies";
+
+interface Props {
+  id: CaseStudy["diagramId"];
+}
+
+const { id } = Astro.props;
+const flows: Record<CaseStudy["diagramId"], { label: string; value: string }[]> = {
+  "averis-lakehouse": [
+    { label: "Sources", value: "SAP ECC · SAP BW · Planning workbooks" },
+    { label: "Processing", value: "Bronze / Silver / Gold on Databricks + AWS" },
+    { label: "Governance", value: "Unity Catalog · GitHub Actions · Asset Bundles" },
+    { label: "Outcome", value: "20+ governed metric views and finance dashboards" },
+  ],
+  "goto-cloud-migration": [
+    { label: "Inputs", value: "Web API · Pendo · Product health data" },
+    { label: "Processing", value: "180+ security-hardened AWS Lambda functions" },
+    { label: "Migration", value: "Cloud-native Marketo P1 / P2 traffic toggle" },
+    { label: "Outcome", value: "Marketo · Syncari · PostgreSQL reporting" },
+  ],
+  "hexagon-bigquery-modernization": [
+    { label: "Sources", value: "7 previously siloed operational platforms" },
+    { label: "Ingestion", value: "Fivetran · Custom REST API pipelines" },
+    { label: "Governance", value: "GitHub CI/CD · SQL standards · Code ownership" },
+    { label: "Outcome", value: "One centralized, governed BigQuery warehouse" },
+  ],
+  "foodpanda-analytics-ml": [
+    { label: "Sources", value: "BigQuery operational and customer data" },
+    { label: "Processing", value: "SQL · Python · Data quality automation" },
+    { label: "Delivery", value: "Tableau · Connected Sheets · ML workflows" },
+    { label: "Outcome", value: "Faster reporting and targeted business action" },
+  ],
+};
+---
+
+<div class="hidden md:block">
+  <ArchitectureDiagram id={id} />
+</div>
+<div class="space-y-2 md:hidden">
+  {flows[id].map((step, index) => (
+    <div>
+      <div class:list={[
+        "rounded-xl border bg-[var(--surface)] p-4",
+        index === flows[id].length - 1 ? "border-[var(--accent)]" : "border-[var(--border)]",
+      ]}>
+        <p class="eyebrow text-[var(--text-subtle)]">{step.label}</p>
+        <p class="mt-2 text-sm font-semibold leading-6">{step.value}</p>
+      </div>
+      {index < flows[id].length - 1 && <p class="py-0.5 text-center font-mono text-[var(--accent)]" aria-hidden="true">↓</p>}
+    </div>
+  ))}
+</div>

@@ -73,7 +73,7 @@ export const profile: Profile = {
     },
     {
       value: "10",
-      label: "Engineer Platform",
+      label: "Engineering Team",
       detail: "Technical owner & primary codebase gatekeeper at Averis",
     },
     {

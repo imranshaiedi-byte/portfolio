@@ -2,41 +2,45 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/*
-  Design system — semantic vars are the source of truth.
-  Dark is the default ("Obsidian Blueprint"); light is "Technical Paper".
-  Toggling document.documentElement.classList.toggle('dark') swaps vars
-  and Tailwind dark: utilities together.
-*/
 :root {
-  --bg: #f8fafc;
+  --bg: #f5f5f1;
   --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --text-subtle: #64748b;
-  --accent-gold: #b45309;
-  --accent-emerald: #047857;
-  --accent-bronze: #9a3412;
-  --accent-silver: #475569;
-
+  --surface-2: #eceee9;
+  --surface-3: #e3e6df;
+  --text: #151814;
+  --text-muted: #50574f;
+  --text-subtle: #687067;
+  --border: rgba(21, 24, 20, 0.13);
+  --border-strong: rgba(21, 24, 20, 0.24);
+  --accent: #087451;
+  --accent-soft: #c9f4df;
+  --accent-contrast: #ffffff;
+  --on-accent: #10251b;
+  --accent-gold: var(--accent);
+  --accent-emerald: var(--accent);
+  --accent-bronze: var(--text-subtle);
+  --accent-silver: var(--text-muted);
+  --header: rgba(245, 245, 241, 0.88);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #080c14;
-  --surface: #0f1624;
-  --surface-2: #151e30;
-  --border: rgba(148, 163, 184, 0.16);
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --text-subtle: #64748b;
-  --accent-gold: #e5a93b;
-  --accent-emerald: #10b981;
-  --accent-bronze: #d97736;
-  --accent-silver: #cbd5e1;
-
+  --bg: #0c0f0d;
+  --surface: #121613;
+  --surface-2: #181e1a;
+  --surface-3: #202721;
+  --text: #f0f3ed;
+  --text-muted: #a4ada3;
+  --text-subtle: #8d978d;
+  --border: rgba(232, 240, 231, 0.12);
+  --border-strong: rgba(232, 240, 231, 0.23);
+  --accent: #91e6bd;
+  --accent-soft: #91e6bd;
+  --accent-contrast: #10251b;
+  --on-accent: #10251b;
+  --header: rgba(12, 15, 13, 0.88);
   color-scheme: dark;
 }
 
@@ -44,105 +48,224 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
-  --color-border: var(--border);
+  --color-surface-3: var(--surface-3);
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-text-subtle: var(--text-subtle);
-  --color-accent-gold: var(--accent-gold);
-  --color-accent-emerald: var(--accent-emerald);
-  --color-accent-bronze: var(--accent-bronze);
-  --color-accent-silver: var(--accent-silver);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
 
-  --font-sans: "Plus Jakarta Sans", ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+* {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
-  background-color: var(--bg);
+  margin: 0;
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent-gold) 32%, transparent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.container-shell {
+  width: min(100% - 40px, 1240px);
+  margin-inline: auto;
+}
+
+.display-title {
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.body-large {
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.75;
+  letter-spacing: -0.012em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.text-subtle {
+  color: var(--text-subtle);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.border-theme {
+  border-color: var(--border);
+}
+
+.surface {
+  background: var(--surface);
+}
+
+.surface-2 {
+  background: var(--surface-2);
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  padding: 0.75rem 1.15rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.button-primary {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.button-secondary {
+  border: 1px solid var(--border-strong);
+  background: transparent;
   color: var(--text);
 }
 
-/* --- Blueprint helpers --- */
-
-.bg-blueprint-grid {
-  background-image:
-    radial-gradient(circle, color-mix(in srgb, var(--text-muted) 16%, transparent) 1px, transparent 1px),
-    linear-gradient(to right, color-mix(in srgb, var(--text-muted) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--text-muted) 6%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px, 72px 72px, 72px 72px;
+.button-primary:hover,
+.button-secondary:hover {
+  transform: translateY(-2px);
 }
 
-.bg-blueprint-grid-fine {
-  background-image:
-    radial-gradient(circle, color-mix(in srgb, var(--text-muted) 14%, transparent) 1px, transparent 1px);
-  background-size: 22px 22px;
+.button-secondary:hover {
+  border-color: var(--text);
 }
 
-.glass-card {
-  background: color-mix(in srgb, var(--surface) 78%, transparent);
+.arrow-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.arrow-link svg {
+  transition: transform 160ms ease;
+}
+
+.arrow-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.grid-texture {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.hero-glow {
+  background: radial-gradient(circle at 78% 22%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 32%);
+}
+
+.case-card {
+  transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
+}
+
+.case-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+
+.flow-node {
   border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.06), 0 12px 32px -12px rgba(2, 6, 23, 0.18);
+  background: var(--surface);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 4%, transparent);
 }
 
-.dark .glass-card {
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-  box-shadow: 0 1px 0 rgba(148, 163, 184, 0.06) inset, 0 16px 40px -16px rgba(0, 0, 0, 0.55);
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
 }
 
-.font-mono-tech {
-  font-family: var(--font-mono);
-  letter-spacing: 0.01em;
+.skip-link:focus {
+  transform: translateY(0);
 }
 
-/* Subtle scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--text-subtle) 55%, transparent) transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
-*::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-*::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--text-subtle) 55%, transparent);
-  border-radius: 999px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-*::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--text-muted) 70%, transparent);
-  background-clip: padding-box;
-  border: 2px solid transparent;
+
+@media (max-width: 640px) {
+  .container-shell {
+    width: min(100% - 32px, 1240px);
+  }
+
+  html {
+    scroll-padding-top: 80px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
