@@ -28,7 +28,7 @@ export interface ExperienceRole {
   bullets?: string[];
   tags: string[];
   accent: "gold" | "emerald" | "bronze" | "silver";
-  /** slug of a linked case study, when one exists. */
+  /** slug of a linked project, when one exists. */
   caseStudySlug?: string;
 }
 

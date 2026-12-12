@@ -1,5 +1,5 @@
 /**
- * Deep-dive case studies. `diagramId` links each study to an architecture
+ * Deep-dive projects. `diagramId` links each project to an architecture
  * diagram component rendered by the UI layer (e.g. `<ArchitectureDiagram id={...} />`).
  */
 
