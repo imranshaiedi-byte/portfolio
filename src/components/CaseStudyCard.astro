@@ -35,16 +35,16 @@ const flows: Record<string, string[]> = {
 {featured ? (
   <article class="case-card overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface)]">
     <div class="grid lg:grid-cols-[1.02fr_0.98fr]">
-      <div class="flex flex-col p-6 sm:p-8 lg:p-10">
+      <div class="flex flex-col p-6 sm:p-7">
         <div class="flex items-center justify-between gap-4">
           <p class="eyebrow text-[var(--accent)]">Featured case study</p>
           <span class="font-mono text-xs text-[var(--text-subtle)]">0{index}</span>
         </div>
-        <p class="mt-8 font-mono text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">{study.company} · {study.period}</p>
+        <p class="mt-6 font-mono text-xs uppercase tracking-[0.1em] text-[var(--text-subtle)]">{study.company} · {study.period}</p>
         <h3 class="display-title mt-3 max-w-xl text-[2rem] leading-[1.12] sm:text-[2.5rem]">{shortTitles[study.slug]}</h3>
         <p class="mt-5 max-w-xl text-[15px] leading-7 text-[var(--text-muted)]">{summaries[study.slug]}</p>
 
-        <div class="mt-8 grid grid-cols-2 gap-5 border-y border-[var(--border)] py-5">
+        <div class="mt-6 grid grid-cols-2 gap-5 border-y border-[var(--border)] py-4">
           {study.metrics.slice(0, 2).map((metric) => (
             <div>
               <p class="text-xl font-bold tracking-[-0.035em]">{metric.value}</p>
@@ -53,7 +53,7 @@ const flows: Record<string, string[]> = {
           ))}
         </div>
 
-        <div class="mt-auto pt-7">
+        <div class="mt-auto pt-6">
           <a href={`/work/${study.slug}`} class="arrow-link text-[var(--accent)]">
             Read the Averis case study
             <ArrowUpRight size={17} aria-hidden="true" />
@@ -61,7 +61,7 @@ const flows: Record<string, string[]> = {
         </div>
       </div>
 
-      <div class="grid-texture relative flex min-h-[390px] items-center overflow-hidden border-t border-[var(--border)] bg-[var(--surface-2)] p-6 sm:p-9 lg:border-l lg:border-t-0">
+      <div class="grid-texture relative flex min-h-[300px] items-center overflow-hidden border-t border-[var(--border)] bg-[var(--surface-2)] p-6 sm:p-9 lg:border-l lg:border-t-0">
         <div class="absolute right-6 top-6 font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--text-subtle)]">System 01 / Finance lakehouse</div>
         <div class="mx-auto w-full max-w-[410px] space-y-3 pt-5">
           {flows[study.slug].map((label, flowIndex) => (
@@ -94,7 +94,7 @@ const flows: Record<string, string[]> = {
         <span class="eyebrow text-[var(--text-subtle)]">System 0{index}</span>
         <span class="font-mono text-[10px] text-[var(--text-subtle)]">{study.period}</span>
       </div>
-      <div class="mt-8 flex items-center gap-2" aria-hidden="true">
+      <div class="mt-6 flex items-center gap-2" aria-hidden="true">
         {flows[study.slug].map((label, flowIndex) => (
           <>
             <div class="flow-node flex min-h-[74px] min-w-0 flex-1 items-center justify-center rounded-lg px-2 text-center font-mono text-[9px] leading-4 text-[var(--text-muted)]">{label}</div>
@@ -107,7 +107,7 @@ const flows: Record<string, string[]> = {
       <p class="eyebrow text-[var(--accent)]">{study.company}</p>
       <h3 class="display-title mt-3 text-[1.65rem] leading-[1.2]">{shortTitles[study.slug]}</h3>
       <p class="mt-4 text-sm leading-6 text-[var(--text-muted)]">{summaries[study.slug]}</p>
-      <div class="mt-7 flex gap-7 border-t border-[var(--border)] pt-5">
+      <div class="mt-6 flex gap-7 border-t border-[var(--border)] pt-4">
         {study.metrics.slice(0, 2).map((metric) => (
           <div class="min-w-0 flex-1">
             <p class="text-lg font-bold tracking-[-0.03em]">{metric.value}</p>
@@ -115,7 +115,7 @@ const flows: Record<string, string[]> = {
           </div>
         ))}
       </div>
-      <a href={`/work/${study.slug}`} class="arrow-link mt-auto pt-7 text-[var(--accent)]">
+      <a href={`/work/${study.slug}`} class="arrow-link mt-auto pt-6 text-[var(--accent)]">
         Explore case study
         <ArrowUpRight size={16} aria-hidden="true" />
       </a>

@@ -83,8 +83,8 @@ const jsonLd = {
     <main id="main-content">
       <!-- Hero -->
       <section class="hero-glow overflow-hidden border-b border-[var(--border)]">
-        <div class="container-shell pb-12 pt-12 sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-20">
-          <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(340px,0.65fr)] lg:gap-16">
+        <div class="container-shell pb-6 pt-8 sm:pb-8 sm:pt-10 lg:pb-6 lg:pt-10">
+          <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(340px,0.65fr)] lg:gap-14">
             <div>
               <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <p class="eyebrow text-[var(--text-muted)]">Imran Syafi / Senior Data Engineer</p>
@@ -95,16 +95,16 @@ const jsonLd = {
                 </p>
               </div>
 
-              <h1 class="display-title mt-7 text-[2.8rem] leading-[1.02] sm:text-[4rem] lg:text-[4.55rem] xl:text-[5rem]">
+              <h1 class="display-title mt-6 text-[2.8rem] leading-[1.02] sm:text-[4rem] lg:text-[4.55rem] xl:text-[5rem]">
                 I build data platforms<br />
                 <span class="text-[var(--accent)]">people can trust.</span>
               </h1>
 
-              <p class="body-large mt-7 max-w-2xl text-[var(--text-muted)]">
+              <p class="body-large mt-6 max-w-2xl text-[var(--text-muted)]">
                 Senior Data Engineer with 8+ years across Databricks, AWS, and SAP. At Averis, I lead a 10-engineer finance data platform team and reduced month-end reporting from 67 to 17–19 minutes—without changing outputs.
               </p>
 
-              <div class="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
+              <div class="mt-7 flex flex-col gap-3 min-[420px]:flex-row">
                 <a href={`/work/${averis.slug}`} class="button-primary">
                   Explore the finance lakehouse
                   <ArrowRight size={16} aria-hidden="true" />
@@ -155,17 +155,17 @@ const jsonLd = {
             </aside>
           </div>
 
-          <dl class="mt-14 grid border-y border-[var(--border)] sm:grid-cols-3 lg:mt-20">
-            <div class="flex items-center gap-4 border-b border-[var(--border)] py-5 sm:border-b-0 sm:border-r sm:pr-6">
-              <dd class="text-2xl font-bold tracking-[-0.045em]">8+ years</dd>
+          <dl class="mt-8 grid border-y border-[var(--border)] sm:grid-cols-3 lg:mt-8">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[var(--border)] py-3 sm:border-b-0 sm:border-r sm:pr-6">
+              <dd class="whitespace-nowrap text-2xl font-bold tracking-[-0.045em]">8+ years</dd>
               <dt class="max-w-28 text-xs leading-5 text-[var(--text-subtle)]">engineering & platform delivery</dt>
             </div>
-            <div class="flex items-center gap-4 border-b border-[var(--border)] py-5 sm:border-b-0 sm:border-r sm:px-6">
-              <dd class="text-2xl font-bold tracking-[-0.045em]">10 engineers</dd>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[var(--border)] py-3 sm:border-b-0 sm:border-r sm:px-6">
+              <dd class="whitespace-nowrap text-2xl font-bold tracking-[-0.045em]">10 engineers</dd>
               <dt class="max-w-28 text-xs leading-5 text-[var(--text-subtle)]">team leadership & technical ownership</dt>
             </div>
-            <div class="flex items-center gap-4 py-5 sm:pl-6">
-              <dd class="text-2xl font-bold tracking-[-0.045em]">Zero downtime</dd>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 sm:pl-6">
+              <dd class="whitespace-nowrap text-2xl font-bold tracking-[-0.045em]">Zero downtime</dd>
               <dt class="max-w-28 text-xs leading-5 text-[var(--text-subtle)]">across 150+ Lambda migration</dt>
             </div>
           </dl>
@@ -173,7 +173,7 @@ const jsonLd = {
       </section>
 
       <!-- Selected work -->
-      <section id="work" class="container-shell py-20 sm:py-28" aria-labelledby="work-title">
+      <section id="work" class="container-shell py-10 sm:py-12" aria-labelledby="work-title">
         <div class="grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
           <div>
             <p class="eyebrow text-[var(--accent)]">01 / Selected work</p>
@@ -182,7 +182,7 @@ const jsonLd = {
           <p class="max-w-sm text-sm leading-7 text-[var(--text-subtle)] sm:pb-1">Production architecture, the constraints behind it, and the result after it shipped.</p>
         </div>
 
-        <div class="mt-10 sm:mt-12">
+        <div class="mt-6 sm:mt-8">
           <CaseStudyCard study={averis} index={1} featured />
         </div>
         <div class="mt-5 grid gap-5 lg:grid-cols-2">
@@ -205,7 +205,7 @@ const jsonLd = {
 
       <!-- Engineering principles -->
       <section class="border-y border-[var(--border)] bg-[var(--surface)]" aria-labelledby="principles-title">
-        <div class="container-shell py-20 sm:py-24">
+        <div class="container-shell py-10 sm:py-14">
           <div class="grid gap-10 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20">
             <div>
               <p class="eyebrow text-[var(--accent)]">02 / How I engineer</p>
@@ -234,7 +234,7 @@ const jsonLd = {
       </section>
 
       <!-- Experience -->
-      <section id="experience" class="container-shell py-20 sm:py-28" aria-labelledby="experience-title">
+      <section id="experience" class="container-shell py-10 sm:py-14" aria-labelledby="experience-title">
         <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p class="eyebrow text-[var(--accent)]">03 / Experience</p>
@@ -245,9 +245,9 @@ const jsonLd = {
           </a>
         </div>
 
-        <div class="mt-10 border-t border-[var(--border-strong)]">
+        <div class="mt-6 border-t border-[var(--border-strong)]">
           {experience.map((role, index) => (
-            <article class="grid gap-5 border-b border-[var(--border)] py-7 sm:py-8 lg:grid-cols-[160px_1fr_0.75fr] lg:gap-10">
+            <article class="grid gap-5 border-b border-[var(--border)] py-5 sm:py-6 lg:grid-cols-[160px_1fr_0.75fr] lg:gap-10">
               <div class="flex items-center justify-between lg:block">
                 <p class="font-mono text-xs text-[var(--text-subtle)]">{role.period}</p>
                 <span class="font-mono text-[10px] text-[var(--text-subtle)] lg:mt-3 lg:block">0{index + 1}</span>
@@ -272,7 +272,7 @@ const jsonLd = {
 
       <!-- Open source -->
       <section class="border-y border-[var(--border)] bg-[var(--surface)]" aria-labelledby="oss-title">
-        <div class="container-shell py-20 sm:py-24">
+        <div class="container-shell py-10 sm:py-14">
           <div class="grid gap-10 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20">
             <div>
               <p class="eyebrow text-[var(--accent)]">04 / Beyond client work</p>
@@ -302,7 +302,7 @@ const jsonLd = {
       </section>
 
       <!-- About -->
-      <section id="about" class="container-shell py-20 sm:py-28" aria-labelledby="about-title">
+      <section id="about" class="container-shell py-10 sm:py-14" aria-labelledby="about-title">
         <div class="grid gap-12 lg:grid-cols-2 lg:gap-24">
           <div>
             <p class="eyebrow text-[var(--accent)]">05 / About</p>
@@ -330,7 +330,7 @@ const jsonLd = {
 
       <!-- Contact -->
       <section id="contact" class="container-shell pb-8 sm:pb-12" aria-labelledby="contact-title">
-        <div class="relative overflow-hidden rounded-[26px] bg-[var(--accent-soft)] px-6 py-12 text-[var(--on-accent)] sm:px-12 sm:py-16 lg:px-16">
+        <div class="relative overflow-hidden rounded-[26px] bg-[var(--accent-soft)] px-6 py-8 text-[var(--on-accent)] sm:px-12 sm:py-10 lg:px-16">
           <div class="absolute -right-16 -top-24 h-72 w-72 rounded-full border border-[#10251b]/10" aria-hidden="true"></div>
           <div class="absolute -right-4 -top-12 h-48 w-48 rounded-full border border-[#10251b]/10" aria-hidden="true"></div>
           <p class="eyebrow relative opacity-65">Open to senior data engineering opportunities</p>
